@@ -191,6 +191,7 @@ getServerStatus(){
  ```
 <p [ngStyle]="{backgroundColor:getColor()}">The {{ 'Server '}} of ID {{ serverId }} is {{ getServerStatus() }}</p>
 ```
+![ng-style](https://github.com/ansumiriam/notes/blob/master/imgs/ng-style.png)
 
 ### ngClass
 
@@ -222,7 +223,7 @@ styles:[
 ]
 })
 ```
-
+![ng-class](https://github.com/ansumiriam/notes/blob/master/imgs/ng-class.png)
 _*ngFor_
 
 ```
@@ -233,7 +234,7 @@ servers.push(this.serverName)
 }
 <app-server *ngFor="let server of servers"></app-server>
 ```
-
+![ng-for](https://github.com/ansumiriam/notes/blob/master/imgs/ng-for_ng-class.png)
 
 _index_
 
@@ -256,7 +257,7 @@ when condition `i>=4` is true, row text will be used.
 we can also use the css property `background-colour`, if we use single quotations
 `[ngStyle]=“{‘background-color’: i >= 4?'blue':'transparent'}"`
 
-
+![conditional bg](https://github.com/ansumiriam/notes/blob/master/imgs/conditional-bg.png)
 
 
 ***
