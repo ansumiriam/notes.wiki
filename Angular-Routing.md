@@ -51,6 +51,7 @@ if we remove the `/` from `routerLink` input it does not matter. The route compo
 But if within the router link component we have one more link that loads the servers component:
 `<a routerLink="servers">Reload page</a> `=> _This is an relative path_
 This will create a route `localhost:4200/servers/servers`, which does not exist.
+_`RouterLink `is capable of knowing which component it is currently on._
 Relative path always tries to append the router Link to the current path.
 Current path depends on the component you are currently on.
 Relative path can also be added as `./servers` which means current route/servers,
@@ -99,3 +100,76 @@ To avoid this `[routerLinkActiveOptions]="{exact:true}"` to the home route. This
       </ul>
 ```
 ![Only Selected Tab is active.](https://github.com/ansumiriam/notes/blob/master/imgs/only_active_tab.png)
+
+_**Navigate Programatically**_
+Till now, Navigation to routes were done from HTML, now it will be done programmatically.
+Add a button to `Home.component.html` with an click method.
+`<button class="btn btn-solid" (click)="onClick()">Load Server</button>`
+
+In `home.component.ts`, take a router variable as an argument in the constructor. `Router` variable is imported from `Router module`. Also add onclick method to navigate to servers component. Here the navigate method is similar to `[routerLink]="['\users']"`
+
+```
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ['./home.component.css']
+})
+export class HomeComponent implements OnInit {
+
+  constructor(private router:Router) { 
+  }
+
+  ngOnInit() {
+  }
+  onClick() {
+    this.router.navigate(['/servers']);
+  }
+}
+```
+_**Using Relative Paths in Programmatic Navigation**_
+***
+
+Lets add a button on servers component to navigate to servers component.
+`Servers.component.html`
+`<button (click)="onReload()">Reload Servers </button>
+
+`Servers.component.ts`
+```
+import { Component, OnInit } from '@angular/core';
+import { ServersService } from './servers.service';
+import { Router, ActivatedRoute } from '@angular/router';
+
+@Component({
+  selector: 'app-servers',
+  templateUrl: './servers.component.html',
+  styleUrls: ['./servers.component.css']
+})
+export class ServersComponent implements OnInit {
+  public servers: {id: number, name: string, status: string}[] = [];
+
+  constructor(private serversService: ServersService,
+    private router:Router,
+    private route: ActivatedRoute) { }
+
+  ngOnInit() {
+    this.servers = this.serversService.getServers();
+  }
+
+  onReload() {
+    this.router.navigate(['servers']);
+  }
+
+}
+```
+Here a relative path has been provided to `router.navigate`, but the route does not change to `localhost:4200/servers/servers`, because router.navigate does not know unlike routerLink, the current component it is on. This has be specified as a second parameter to router.navigate.
+
+```
+onReload() {
+    this.router.navigate(['servers'], {relativeTo: this.route});
+  }
+```
+Now the route becomes `localhost:4200/servers/servers`
+
