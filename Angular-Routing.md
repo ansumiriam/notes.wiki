@@ -59,4 +59,43 @@ or `../servers`, this takes the route one component above. => `localhost:4200/se
 
 But if the router link is such that:
 `<a routerLink="/servers">Reload page</a> `=> _This is an absolute path_
-This will create a route `localhost:4200/servers`. Using absolute path , takes the route to the root_component/new_component.
+This will create a route `localhost:4200/servers`. Using absolute path , takes the route to the `root_component/new_component`.
+
+_**Styling Router Active Links**_
+Bootstrap has a class 'active' to make a tab active when clicked. Angular also has a an attribute called routerLinkActive which can take a value as any css class.
+This can be added either to the wrapper element on <a> tag, or on <a> tag itself.
+```
+  <ul 
+      class="nav nav-tabs">
+        <li role="presentation" routerLinkActive="active" >
+          <a routerLink="/" >Home</a></li>
+        <li role="presentation">
+          <a routerLink="/servers" routerLinkActive="active" >Servers</a></li>
+        <li role="presentation">
+          <a [routerLink]="['/users']" routerLinkActive="active" >Users</a></li>
+  </ul>
+```
+![Both Home and selected tab are active](https://github.com/ansumiriam/notes/blob/master/imgs/active_and_home.png)
+routerLinkActive Attribute looks for a match for the route when selecting a tab , and applies the css properties on it.
+
+_Routes:_
+Home has route localhost:4200/
+Servers have route localhost:4200/servers
+Users have route localhost:4200/users
+
+Since localhost:4200/ is always part of the route , Home tab is always active.
+To avoid this `[routerLinkActiveOptions]="{exact:true}"` to the home route. This can only be added to the wrapper tag. When this is used `routerLinkActive` attribute should also be used on the wrapper.
+```
+<ul class="nav nav-tabs">
+        <li role="presentation" routerLinkActive="active" [routerLinkActiveOptions]= "{exact:true}">
+          <a routerLink="/" >Home</a></li>
+        <li role="presentation"
+        routerLinkActive="active"
+        >
+          <a routerLink="/servers">Servers</a></li>
+        <li role="presentation"
+        routerLinkActive="active"
+        ><a [routerLink]="['/users']">Users</a></li>
+      </ul>
+```
+![Only Selected Tab is active.](https://github.com/ansumiriam/notes/blob/master/imgs/only_active_tab.png)
