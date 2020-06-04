@@ -12,7 +12,7 @@ const appRoutes:Routes = [
 Need to register the routes to be able to use them.
 hence in the `app.module.ts` , in the imports section, add `RouterModule.forRoot(appRoutes)`
 
-Add `<router-outlet></router-outlet>` in `app.component.html` at the location where the components need to be displayed.
+Add `<router-outlet></router-outlet>` in `app.component.html` at the location where the components need to be displayed. 
 
 `app.component.html`
 ```
@@ -59,4 +59,4 @@ or `../servers`, this takes the route one component above. => `localhost:4200/se
 
 But if the router link is such that:
 `<a routerLink="/servers">Reload page</a> `=> _This is an absolute path_
-This will create a route `localhost:4200/servers`.
+This will create a route `localhost:4200/servers`. Using absolute path , takes the route to the root_component/new_component.
