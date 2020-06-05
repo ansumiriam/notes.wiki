@@ -173,3 +173,54 @@ onReload() {
 ```
 Now the route becomes `localhost:4200/servers/servers`
 
+_**Fetching route parameters**_
+
+Activated Route is the currently loaded route and it can provide values of route parameters.
+
+Adding a new route:
+{path: "users/:id/:name" component: UserComponent}
+
+_user.component.html_
+```
+<p>User with ID {{user.id}} loaded.</p>
+<p>User name is {{user.name}}</p>
+
+```
+_In the user.component.ts_
+```
+export class UserComponent {
+user ={id:number, name:string}
+constructor(private router:ActivatedRoute){}
+this.user = {
+      id: this.router.snapshot.params['id'],
+      name: this.router.snapshot.params['name']
+    }
+}
+
+the UI response will be
+![max](https://github.com/ansumiriam/notes/blob/master/imgs/max.png)
+```
+if user.component.html has a routerLink to load another user
+<button [routerLink]="['/users', 10, 'Anna']"> Reload User </button> 
+
+clicking the button will change the route..but the component does not reload with name Anna. This happens because , we are currently on the user component, hence angular does not again load the same component.
+![loaded Anna, but displaying max](https://github.com/ansumiriam/notes/blob/master/imgs/anna_but_max.png)
+
+To do this we must subscribe to router.params (router is of type ActivatedRoute).
+
+```
+ngOnInit() {
+    this.user = {
+      id: this.router.snapshot.params['id'],
+      name: this.router.snapshot.params['name']
+    }
+    this.router.params
+    .subscribe((param: Params) => {
+      this.user.id = param['id'];
+      this.user.name = param['name'];
+    });
+  }
+```
+
+On clicking Reload User, the route will get updated to localhost:4200/users/10/Anna,
+![Anna](https://github.com/ansumiriam/notes/blob/master/imgs/anna.png)
