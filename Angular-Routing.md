@@ -1,4 +1,4 @@
-In node.module.ts, a variable of type Routes need to created.
+In app.module.ts, a variable of type Routes need to created.
 
 ```
 import { Routes, RouterModule } from '@angular/Router';
