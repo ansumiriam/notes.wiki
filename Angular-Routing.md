@@ -16,6 +16,9 @@ Add `<router-outlet></router-outlet>` in `app.component.html` at the location wh
 
 `app.component.html`
 ```
+
+
+use simple object to be passed. if
 <div>
     <div class="row">
     <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2">
@@ -224,3 +227,22 @@ ngOnInit() {
 
 On clicking Reload User, the route will get updated to localhost:4200/users/10/Anna,
 ![Anna](https://github.com/ansumiriam/notes/blob/master/imgs/anna.png)
+
+You can use below function to pass parameters:
+
+`this.router.navigate(['/somePage'], {queryParams: {'name': 'Emon'}, skipLocationChange: true});`
+
+queryParams here is an object that can be passed to the new component. using this alone, loads the entire obj on the url as a query param. using skipLocationChange: true, does not load it on url.
+Can receive the value in the component as:
+```
+ngOnInit() {
+    this.route
+        .queryParams
+        .subscribe(params => {
+            let code = params['code'];
+            let userEmail = params['email'];
+        });
+}
+```
+use simple object to be passed through route. if using nested obj , use JSON.stringify:
+`this.router.navigate(['/somePage'], {queryParams: {'name': 'Emon', 'address': JSON.stringify({'door':'123', 'street':'street'})}, skipLocationChange: true});`
