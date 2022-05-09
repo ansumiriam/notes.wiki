@@ -11,13 +11,13 @@ A hidden file called `.git` gets created.
 
 When a file is added or changed, `git status` shows file names which are yet to be committed.
 
-These files are in the working area.
+_These files are in the working area._
 
 Add a file using `git add 'filepath'`. 
 
 Add all files using `git add .` 
 
-Now the files are in staging area.
+_Now the files are in staging area._
 
 Once file is modified , and you want to revert the changes use command
 `git restore filename`.
