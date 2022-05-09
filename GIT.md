@@ -5,13 +5,20 @@ Adding username and email of git user
 `git config user.name "Sarah"
 git config user.email "sarah@example.com"`
 
-when a file is added or changed, `git status` shows file names which are yet to be committed.
+When a file is added or changed, `git status` shows file names which are yet to be committed.
+
 Add a file using `git add 'filepath'`. 
-Add all files `using git add .` 
-To ignore certain files like notes, add file name to `.gitignore` file.
+
+Add all files using `git add .` 
+
 Once file is modified , and you want to revert the changes use command
 `git restore filename`.
+
 To remove a file from staged area, you can use `rm` command.
+
 `git rm filename` removes the file from your local as well.
+
 `git rm filename -- cached` removes only from git staging but keeps it on local.
+
+To ignore certain files like notes, add file name to `.gitignore` file.
 
