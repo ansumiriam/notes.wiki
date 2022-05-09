@@ -34,5 +34,5 @@ To check the commits made to the project use command `Git log`.
 
 It gives, commit Hash, author , date and the commit message.
 
-Can also use `git log --oneline`
+Can also use `git log --oneline` to see minimum info.
 
