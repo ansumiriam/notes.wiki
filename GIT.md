@@ -32,7 +32,9 @@ To ignore certain files like notes, add file name to `.gitignore` file.
 
 To check the commits made to the project use command `Git log`. 
 
-It gives, commit Hash, author , date and the commit message.
+It gives, commit Hash, author , date and the commit message, but does not show the file that is committed.
 
 Can also use `git log --oneline` to see minimum info.
+
+To see the committed file also in the log use option `--name-only` along with `git log`
 
