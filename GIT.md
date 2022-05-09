@@ -30,3 +30,9 @@ To remove a file from staged area, you can use `rm` command.
 
 To ignore certain files like notes, add file name to `.gitignore` file.
 
+To check the commits made to the project use command `Git log`. 
+
+It gives, commit Hash, author , date and the commit message.
+
+Can also use `git log --oneline`
+
