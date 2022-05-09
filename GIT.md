@@ -38,3 +38,8 @@ Can also use `git log --oneline` to see minimum info.
 
 To see the committed file also in the log use option `--name-only` along with `git log`
 
+To see the last 1 commit use `git log -n 1`
+
+To see last 3 commits use `git log -n 3`. To see the files committed during the last 3 commits `git log --name-only -n 3`
+
+
