@@ -52,4 +52,26 @@ It modifies the hash etc, where as `git merge master` adds a commit with all the
 
 The commit info in master is preserved.
 
+**Interactive Rebasing**
+Rebase command with flag `i` allows user to combine several commits already made into a single commit. This is called squashing.
+
+`git rebase -i HEAD~3` will allow user to combine last 3 commits to one. 
+
+On using this command, an editor opens with
+`pick commit 1
+ pick commit 2
+ pick commit 3
+`
+
+leave 1st commit with pick, and modify other 2 to squash
+
+`pick commit 1
+ squash commit 2
+ squash commit 3
+`
+and when another editor opens add a commit message. 
+
+This completes interactive rebasing.
+
+
 
