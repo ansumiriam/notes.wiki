@@ -45,6 +45,11 @@ To see last 3 commits use `git log -n 3`. To see the files committed during the 
 
 **Rebasing**
 Rebasing a branch with master means, placing the branch commits above the commits of master.
-`git rebase master` does not preserve the commit details in the master. It modifies the hash etc, where as `git merge master` adds a commit with all the changes in the master to your branch along with current changes in your branch. The commit info in master is preserved.
+
+`git rebase master` does not preserve the commit details in the master. 
+
+It modifies the hash etc, where as `git merge master` adds a commit with all the changes in the master to your branch along with current changes in your branch. 
+
+The commit info in master is preserved.
 
 
