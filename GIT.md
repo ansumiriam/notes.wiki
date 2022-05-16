@@ -42,6 +42,42 @@ To see the last 1 commit use `git log -n 1`
 
 To see last 3 commits use `git log -n 3`. To see the files committed during the last 3 commits `git log --name-only -n 3`
 
+**Branch**
+
+Branch is a pointer to a specific commit.
+
+To create a new branch - `git branch branch_name`
+
+To checkout to the new branch - `git checkout branch_name`
+
+To directly create and checkout to a new branch - `git checkout -b branch_name`
+
+To delete a branch -` git branch -d branch_name`
+
+To list all branches - `git branch`
+
+**HEAD**
+
+HEAD refers to where you are currently. 
+
+It points to the last commit on your branch. 
+
+When you shift branches, HEAD moves with you.
+
+command `git log --graph --decorate` to see previous commit history along with the branch they were committed on.
+
+**GIT MERGE**
+
+`git merge branch` merges change from a branch to current branch.
+
+Fast forward merge is perfomed when there are no extra commits in current branch than the branch that we are merging.
+
+Doesnt create any commit.
+
+No fast forward merge is done if there are new commits than the branch that is merged.
+
+
+
 
 **Rebasing**
 Rebasing a branch with master means, placing the branch commits above the commits of master.
