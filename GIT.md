@@ -70,9 +70,9 @@ command `git log --graph --decorate` to see previous commit history along with t
 
 `git merge branch` merges change from a branch to current branch.
 
-Fast forward merge is perfomed when there are no extra commits in current branch than the branch that we are merging.
+Fast forward merge is performed when there are no extra commits in current branch than the branch that we are merging.
 
-Doesnt create any commit.
+Doesn't create any commit.
 
 No fast forward merge is done if there are new commits than the branch that is merged.
 
@@ -80,6 +80,7 @@ No fast forward merge is done if there are new commits than the branch that is m
 
 
 **Rebasing**
+
 Rebasing a branch with master means, placing the branch commits above the commits of master.
 
 `git rebase master` does not preserve the commit details in the master. 
@@ -89,6 +90,7 @@ It modifies the hash etc, where as `git merge master` adds a commit with all the
 The commit info in master is preserved.
 
 **Interactive Rebasing**
+
 Rebase command with flag `i` allows user to combine several commits already made into a single commit. This is called squashing.
 
 `git rebase -i HEAD~3` will allow user to combine last 3 commits to one. 
